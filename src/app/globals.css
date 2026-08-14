@@ -1,0 +1,94 @@
+@import 'tailwindcss';
+
+/*
+ * The theme is always explicit on <html data-theme>, written by the inline
+ * script in the root layout before first paint. Keying `dark:` off the
+ * attribute rather than the media query is what lets the toggle override the
+ * system preference in both directions.
+ */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --color-paper: #fbfbfa;
+  --color-surface: #ffffff;
+  --color-raised: #f4f3f1;
+  --color-line: #e6e4e0;
+  --color-ink: #1c1b1a;
+  --color-muted: #6f6b66;
+  --color-accent: #6650d8;
+  --color-accent-soft: #efecff;
+  --color-danger: #c2483c;
+
+  --radius-card: 0.75rem;
+}
+
+[data-theme='dark'] {
+  --color-paper: #131315;
+  --color-surface: #1a1a1d;
+  --color-raised: #232327;
+  --color-line: #2c2c31;
+  --color-ink: #ececed;
+  --color-muted: #9a969e;
+  --color-accent: #a595ff;
+  --color-accent-soft: #26233a;
+  --color-danger: #ef6a5c;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  [data-theme='dark'] html,
+  html[data-theme='dark'] {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-accent-soft);
+  }
+}
+
+@layer components {
+  /*
+   * Excalidraw ships its own light/dark tokens and sizes its islands for a
+   * full-window app. These are the few places where it has to meet the shell:
+   * it sits under the page strip, and its chrome should not float over ours.
+   */
+  .excalidraw {
+    --color-primary: var(--color-accent);
+  }
+
+  .excalidraw .layer-ui__wrapper__top-right,
+  .excalidraw .App-menu__left {
+    z-index: 4;
+  }
+}
+
+/*
+ * Excalidraw renders a full-bleed canvas and expects a positioned parent with a
+ * real height. Without this the canvas collapses to zero and nothing draws.
+ */
+.canvas-host {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}

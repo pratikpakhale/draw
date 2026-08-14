@@ -1,0 +1,12 @@
+node_modules
+.next
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+
+.env*
+!.env.example
+
+# Copied out of node_modules by scripts/sync-excalidraw-assets.mjs
+/public/fonts
